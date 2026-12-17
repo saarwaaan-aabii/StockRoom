@@ -9,7 +9,7 @@ type Props = {
   showChevron?: boolean; titleLines?: number; subtitleLines?: number;
 };
 export default function EquipmentRow({
-  item, selected, onPress, showChevron, titleLines, subtitleLines
+  item, selected, onPress, showChevron, titleLines = 1, subtitleLines = 2
 }: Props) {
   const content = <View style={[s.card, s.line, selected && s.active]}>
     <View style={[s.icon, styles.media]}>
@@ -17,12 +17,13 @@ export default function EquipmentRow({
     </View>
     <View style={styles.copy}>
       {/* TODO EXAM.2.2 Apply configurable line limits, defaults and tail ellipses. */}
-      <Text style={s.bold}>{item.name}</Text>
-      <Text style={s.muted}>{item.description}</Text>
+      <Text style={s.bold} numberOfLines={titleLines} ellipsizeMode="tail">{item.name}</Text>
+      <Text style={s.muted} numberOfLines={subtitleLines} ellipsizeMode="tail">{item.description}</Text>
       <Text style={s.muted}>{item.id} · Qty {item.quantity}</Text>
       <Status available={item.available} />
     </View>
     {/* TODO EXAM.2.3 Show a decorative chevron only for requested actionable rows. */}
+    {showChevron && onPress ? <Icon name="chevron-forward" /> : null}
   </View>;
   return onPress ? <Pressable onPress={onPress} accessibilityRole="button"
     accessibilityState={{ selected: !!selected }}
@@ -32,6 +33,6 @@ export default function EquipmentRow({
 }
 const styles = StyleSheet.create({
   // TODO EXAM.2.1 Preserve fixed media and let the text column contract.
-  media: { flexShrink: 1 },
-  copy: { gap: 5 },
+  media: { flexShrink: 0 },
+  copy: { gap: 5, flex: 1, flexShrink: 1, minWidth: 0 },
 });
